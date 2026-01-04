@@ -44,7 +44,8 @@ try {
     return Response.json(
     {
         message: "An error occurred while accepting messages.",
-        success: false
+        success: false,
+        error:error
     },
     { status: 500 }
     );
@@ -52,7 +53,7 @@ try {
 
 }
 
-export async function GET(req: Request) {
+export async function GET() {
 await dbConnect();
 const session = await getServerSession(authOptions);
 const user: User = session?.user
@@ -88,7 +89,8 @@ try {
     return Response.json(
     {
         message: "An error occurred while Geting messages acceptance status.",
-        success: false
+        success: false,
+        error:error
     },
     { status: 500 }
     );

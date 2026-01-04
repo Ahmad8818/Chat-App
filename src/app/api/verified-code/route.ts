@@ -1,11 +1,11 @@
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User";
-import {z} from "zod";
+// import {z} from "zod";
 
-export const verifyCodeQuerySchema = z.object({
-    email:z.string().email("Invalid email address"),
-    verifyCode:z.string().min(6,"Verify code must be 6 characters").max(6,"Verify code must be 6 characters")
-})
+// export const verifyCodeQuerySchema = z.object({
+//     email:z.string().email("Invalid email address"),
+//     verifyCode:z.string().min(6,"Verify code must be 6 characters").max(6,"Verify code must be 6 characters")
+// })
 export async function POST (request:Request){
     await dbConnect();
     try {

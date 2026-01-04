@@ -1,7 +1,7 @@
 import { resend } from "@/lib/resend"; 
 import {verificationEmail} from "../../emails/verificationEmail"
 import { apiResponse } from "@/types/apiResponse";
-import { success } from "zod";
+// import { success } from "zod";
 
 export async function sendVerificationEmail(
     email:string,

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-const verifuAccount = () => {
+const VerifuAccount = () => {
     const router = useRouter();
     const params = useParams<{ userName: string }>();
     const form = useForm<z.infer<typeof verifySchema>>({
@@ -28,7 +28,8 @@ const verifuAccount = () => {
        })
     const submit = async (data: z.infer<typeof verifySchema>) => {
         try {
-          const res = await axios.post(`/api/verified-code`,
+          // const res =
+           await axios.post(`/api/verified-code`,
             {
                 userName: params.userName,
                 code: data.code
@@ -83,4 +84,4 @@ const verifuAccount = () => {
   )
 }
 
-export default verifuAccount
+export default VerifuAccount

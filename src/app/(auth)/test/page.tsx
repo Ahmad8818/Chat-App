@@ -1,9 +1,9 @@
 'use client'
-import React, { useReducer }   from 'react'
+// import React, { useReducer }   from 'react'
 import { useState,useEffect } from 'react';
 import { Button } from "@/components/ui/button"
 
-const page = () => {
+const TestPage = () => {
  
   const [count, setCount] = useState(0);
  
@@ -27,4 +27,4 @@ const page = () => {
   )
 }
 
-export default page
+export default TestPage

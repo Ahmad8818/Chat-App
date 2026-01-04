@@ -1,10 +1,10 @@
 
 import "./globals.css";
 import type { Metadata } from "next";
-import RootLayoutClient from "./RootLayoutClient";
+// import RootLayoutClient from "./RootLayoutClient";
 import AuthProvider from "@/context/authProvider";
 import { Inter } from "next/font/google";
-import Navbar from "@/components/Navbar";
+// import Navbar from "@/components/Navbar";
 // import {Toaster} from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {

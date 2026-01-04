@@ -1,13 +1,16 @@
  
 
 // /app/api/get-messages/route.ts
-import { NextRequest, NextResponse } from "next/server";
+import { 
+  // NextRequest,
+   NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]/options";
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User";
-
-export async function GET(req: NextRequest) {
+ 
+export async function GET() {
+  
   try {
     // 1️⃣ Connect to DB
     await dbConnect();
@@ -34,8 +37,9 @@ export async function GET(req: NextRequest) {
 
     // 4️⃣ Return messages
     const messages = user.messages || [];
+    // const messages: Message1[] = user.messages || [];
     // Sort messages by createdAt descending
-    messages.sort((a, b) => (b.createdAt as any) - (a.createdAt as any));
+    messages.sort((a, b) => (b.createdAt.getTime()  ) - (a.createdAt.getTime()  ));
 
     return NextResponse.json(
       { message: "Messages retrieved successfully", success: true, messages },

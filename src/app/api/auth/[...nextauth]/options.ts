@@ -1,10 +1,14 @@
 
-import NextAuth, { NextAuthOptions, User as NextAuthUser } from "next-auth";
+import 
+// NextAuth,
+ { NextAuthOptions
+  // , User as NextAuthUser
+ } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User";
-import { ObjectId } from "mongodb";
+// import { ObjectId } from "mongodb";
 
 // 🔹 Define the type returned by authorize() for TS safety
 export interface AuthUser {
@@ -24,7 +28,7 @@ export const authOptions: NextAuthOptions = {
         identifier: { label: "Email or Username", type: "text" },
         password: { label: "Password", type: "password" },
       },
-async authorize(credentials: any) {
+async authorize(credentials) {
   try {
     if (!credentials?.identifier || !credentials?.password) return null;
 

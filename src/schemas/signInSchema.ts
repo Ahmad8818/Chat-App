@@ -1,4 +1,7 @@
-import {email, regex, z} from 'zod'
+import {
+    // email,
+    //  regex,
+      z} from 'zod'
 // export const userNameValidation = z
 // .string()
 // .min(3,'userName must be atleast 3 characters')

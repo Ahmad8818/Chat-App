@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z  from "zod"
 import Link from 'next/link'
-import { useDebounceValue ,useDebounceCallback} from 'usehooks-ts'
+import { useDebounceCallback} from 'usehooks-ts'
 import { useRouter } from 'next/navigation'
 import { signUpSchema } from '@/schemas/signUpSchema'
 import axios, { AxiosError } from 'axios'
@@ -21,10 +21,9 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
- const page = () => {
+ const SignUpPage = () => {
    const [userName, setUserName] = useState('') 
    const [userNameMessage, setUserNameMessage] = useState('')
-   const [isLoading, setIsLoading]= useState(false)
    const [isCheckingUserName, setIsCheckingUserName] = useState(false)
    const [isSubmitting, setIsSubmitting] = useState(false)
    // add toast here
@@ -64,7 +63,8 @@ import { Button } from "@/components/ui/button"
    const onSubmit = async( data: z.infer<typeof signUpSchema>)=>{
     setIsSubmitting(true)
     try {
-    const res = await axios.post<apiResponse>(`/api/sign-up`, data)
+    // const res =
+     await axios.post<apiResponse>(`/api/sign-up`, data)
     router.replace(`/verify/${userName}`)
       setIsSubmitting(false)
     } catch (error) {
@@ -182,4 +182,4 @@ import { Button } from "@/components/ui/button"
    )
  }
  
- export default page
+ export default SignUpPage

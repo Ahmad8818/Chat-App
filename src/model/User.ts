@@ -1,6 +1,6 @@
 import mongoose,{Schema,Document} from "mongoose";
-import { Content } from "next/font/google";
-import { string } from "zod";
+// import { Content } from "next/font/google";
+// import { string } from "zod";
 
 // export interface Message extends Document{
 //     content:string;

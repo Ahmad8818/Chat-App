@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,12 +8,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useParams } from "next/navigation";
 import axios, { AxiosError } from "axios";
 import { apiResponse } from "@/types/apiResponse";
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { acceptMessageSchema } from "@/schemas/acceptMessageSchema";
-import { useSession } from "next-auth/react";
+// import { useForm } from 'react-hook-form';
+// import { zodResolver } from '@hookform/resolvers/zod';
+// import { acceptMessageSchema } from "@/schemas/acceptMessageSchema";
+// import { useSession } from "next-auth/react";
  
-import NextAuth from "next-auth";
+// import NextAuth from "next-auth";
 
 declare module "next-auth" {
   interface Session {
@@ -30,7 +30,7 @@ export default function PublicProfilePage() {
   const [loading, setLoading] = useState(false);
   const params = useParams<{ userName: string }>();
   const username = params.userName;
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
  
  
    

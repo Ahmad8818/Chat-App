@@ -17,7 +17,7 @@ import { acceptMessageSchema } from '@/schemas/acceptMessageSchema';
 import { MessageCard } from '@/components/MessageCard';
 import { apiResponse } from '@/types/apiResponse';
 import { Message } from '@/model/User';
-import { Session } from 'next-auth';
+// import { Session } from 'next-auth';
 
 export default function UserDashboardPage() {
   const { data: session, status } = useSession();
@@ -42,7 +42,7 @@ export default function UserDashboardPage() {
 // note:test
 
   // Fetch messages
-  const fetchMessages = useCallback(async (refresh: boolean = false) => {
+  const fetchMessages = useCallback(async () => {
     setIsLoading(true);
     setIsSwitchLoading(false)
     try {
@@ -91,7 +91,6 @@ const handleDeleteMessage = (messageid: string) => {
 };
 
 
-
  
   // Fetch data once user is authenticated
   useEffect(() => {
@@ -111,6 +110,7 @@ const handleDeleteMessage = (messageid: string) => {
   const copyToClipboard = () => navigator.clipboard.writeText(profileUrl);
 
   return (
+    <> 
     <div className="my-8 mx-4 md:mx-8 lg:mx-auto p-6 bg-white rounded w-full max-w-6xl">
       <h1 className="text-4xl font-bold mb-4">User Dashboard</h1>
 
@@ -146,7 +146,7 @@ const handleDeleteMessage = (messageid: string) => {
        variant="outline" 
        onClick={(e)=>{
         e.preventDefault();
-        fetchMessages(true);
+        fetchMessages();
        }}>
         {isLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -169,5 +169,6 @@ const handleDeleteMessage = (messageid: string) => {
         )}
       </div>
     </div>
+    </>
   );
 }
